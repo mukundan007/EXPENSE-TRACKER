@@ -1,76 +1,59 @@
-Expense Tracker Mobile App
+# Expense Tracker Mobile App
 
-A modern, offline-first expense tracking application built with React, Tailwind CSS, Vite, and Capacitor for Android. Designed for students and everyday users, the app enables quick expense logging with custom spending categories, budget management, expense history, and a built-in roommate ledger for tracking shared expenses. All data is stored securely on the device without requiring an internet connection, cloud services, or user accounts, ensuring complete privacy while delivering a fast and lightweight user experience.
+This is a lightweight, offline-first native Android application built using React, Tailwind CSS, and Capacitor. It is designed to track daily routine expenditures instantly without any internet connection, ensuring 100% data privacy by keeping your logs securely sandboxed right on your phone's internal storage layers. 
 
-Tech Stack
-React
-Tailwind CSS
-Vite
-Capacitor
-JavaScript
-Getting Started
-1. Clone the Repository
-git clone https://github.com/your-username/expense-tracker.git
-cd expense-tracker
-2. Install Dependencies
+The application is optimized for quick, on-the-go student routine inputs, featuring dedicated quick-select categories for breakfast splits (Mess vs. Canteen spending), budget tracking, and a built-in roommate ledger system to manage shared outstanding dues without relying on third-party cloud spreadsheets.
 
-Open the project in Visual Studio Code, launch the integrated terminal (Ctrl + ~), and install all required packages by running:
+## Complete Step-by-Step Project Setup
 
+### 1. Project Initialization
+We started by creating a fresh web project using Vite with a React and TypeScript/JavaScript template:
+```bash
+npm create vite@latest . -- --template react
 npm install
-3. Run the Development Server
+2. Installing Tailwind CSS
+To handle our dark-mode styling and UI layout, we installed Tailwind CSS and its required peers, then initialized the configuration files:
+Bash
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+(Note: We updated the tailwind.config.js file to include our source paths and enabled dark mode configurations).
 
-Start the development server to preview the application in your browser with live reloading:
+3. Installing Core UI and Animation Libraries
+Next, we added the specific dependencies required for our responsive layouts, modern engineering icons, and typing animation hooks:
+Bash
+npm install lucide-react react-simple-typewriter framer-motion
 
+4. Writing and Testing Your Code
+We modified our core application code and logic files inside the src folder. To preview configurations live in a local browser window while making edits, we run the local development server:
+Bash
 npm run dev
 
-The terminal will display a local development URL (typically http://localhost:5173). Open this URL in your browser to test the application. Any changes made to the source files inside the src folder will automatically reload in the browser.
+5. Integrating Capacitor for Mobile Support
+To transform our web app into a mobile application, we installed Capacitor Core and its CLI tool, initialized our native app profile, and added the Android platform layer:
+Bash
+# Install Capacitor core packages
+npm install @capacitor/core @capacitor/cli
 
-Building for Android
+# Initialize the project profile configuration
+npx cap init
 
-After completing your development and testing in Visual Studio Code, follow these steps to generate the Android application.
+# Install and add the Android platform package
+npm install @capacitor/android
+npx cap add android
 
-Step 1: Build the Web Application
-
-Create an optimized production build of the React application:
-
+6. Build and Sync to Android
+Whenever changes are finalized inside VS Code, we compile our production-ready web assets and inject them directly into our native Android wrapper:
+Bash
 npm run build
-
-This command compiles and optimizes all project files into the dist folder, preparing them for deployment.
-
-Step 2: Sync with Capacitor
-
-Copy the production build into the native Android project and synchronize any configuration changes:
-
 npx cap sync android
 
-Run this command every time you make changes and rebuild the application to ensure the latest version is available in the Android project.
-
-Step 3: Open the Android Project
-
-Launch the native Android project in Android Studio:
-
+7. Compiling inside Android Studio
+To launch our native container inside Android Studio directly from the terminal, we use:
+Bash
 npx cap open android
 
-Android Studio will open the generated Android project, allowing you to build, run, and debug the application on an emulator or a physical Android device.
+8. Generating the Installable APK
+Inside Android Studio, we navigate to the top menu bar and select Build > Generate App Bundle(s) / APK(s) > Build APK(s). Once Gradle finishes compiling the project, click the Locate link inside the bottom-right popup notification to grab your native, installable app-debug.apk file.
 
-Generate an APK
-
-Inside Android Studio:
-
-Wait for Gradle to finish syncing the project.
-Navigate to Build → Generate App Bundles or APKs → Build APK(s).
-Wait for the build process to complete successfully.
-Click Locate in the notification popup to open the folder containing the generated app-debug.apk.
-Transfer the APK to your Android device and install it. If prompted, enable installation from unknown sources.
-Data Storage
-
-The application follows an offline-first architecture where all expense records are stored locally on the device. No data is uploaded to external servers, and no account or internet connection is required. This ensures complete user privacy and allows the application to function entirely offline.
-
-Note: Uninstalling the application permanently removes all locally stored data.
-
-Use Cases
-Daily personal expense tracking
-Student budget management
-Hostel and college expense management
-Shared expense tracking with roommates
-Offline financial record keeping
+Data Notice
+Because this application relies strictly on secure local sandboxing (data/data/com.tracker.app/) to guarantee complete user privacy, there are no external cloud servers or databases backing up your entries. If you uninstall the application from your phone, all your recorded expenditure history will be permanently cleared. Ensure you keep the application installed throughout the entire duration of your tracking cycle.
