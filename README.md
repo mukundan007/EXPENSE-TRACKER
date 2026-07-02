@@ -1,3 +1,4 @@
+Markdown
 # Expense Tracker Mobile App
 
 This is a lightweight, offline-first native Android application built using React, Tailwind CSS, and Capacitor. It is designed to track daily routine expenditures instantly without any internet connection, ensuring 100% data privacy by keeping your logs securely sandboxed right on your phone's internal storage layers. 
